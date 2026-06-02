@@ -1,0 +1,55 @@
+id,source,target,type,description
+R1,BA1,BR1,assignment,Organizace vykonava roli smenoveho dispecera
+R2,BA1,BR3,assignment,Organizace vykonava roli koordinatora mimoradnych stavu
+R3,BA1,BR4,assignment,Organizace vykonava roli terenni obsluhy
+R4,BF1,BS1,realization,Monitorovani a vyhodnoceni realizuje rizeni soustavy
+R5,BF2,BS1,realization,Povelovani a regulace realizuje rizeni soustavy
+R6,BF3,BS2,realization,Rizeni obnovy realizuje krizovou sluzbu
+R7,BF3,BS3,realization,Rizeni obnovy realizuje manipulace a obnovu
+R8,BF4,BS4,realization,Provozni vyhodnoceni realizuje reporting a audit
+R9,BS1,BR1,serving,Rizeni soustavy slouzi smenovemu dispecerovi
+R10,BS2,BR3,serving,Rizeni alarmu slouzi koordinatorovi mimoradnych stavu
+R11,BS3,BR1,serving,Manipulace a obnova slouzi smenovemu dispecerovi
+R12,BS3,BR4,serving,Manipulace a obnova slouzi terenni obsluze
+R13,BS4,BA1,serving,Reporting a audit slouzi provozovateli kriticke infrastruktury
+R14,AC1,AS1,realization,HMI realizuje real-time operatorni podporu
+R15,AC3,AS1,realization,Real-time core realizuje online provozni podporu
+R16,AC5,AS1,realization,Command and automation realizuje ridici podporu
+R17,AC5,AS2,realization,Command and automation podporuje zasahy pri udalostech
+R18,AC7,AS2,realization,Workflow and analysis realizuje podporu obnovy a manipulaci
+R19,AC10,AS3,realization,Historian and reporting realizuje reporting a assurance
+R20,AC11,AS3,realization,Configuration and integration podporuje reporting a okolni rozhrani
+R21,AC14,AS3,realization,Security and audit realizuje assurance a dohledatelnost
+R22,AS1,BS1,serving,Real-time operating support podporuje rizeni soustavy
+R23,AS2,BS2,serving,Emergency support podporuje krizove rizeni
+R24,AS2,BS3,serving,Emergency support podporuje manipulace a obnovu
+R25,AS3,BS4,serving,Reporting and assurance podporuje audit
+R26,AC3,DO1,access,Real-time core spravuje provozni data a stav soustavy
+R27,AC11,DO2,access,Configuration hub spravuje sitovy model a konfiguraci
+R28,AC5,DO3,access,Command service spravuje alarmy a ridici povely
+R29,AC7,DO3,access,Workflow support cte alarmy a ridici povely
+R30,AC10,DO4,access,Historian uklada historicka a reportovaci data
+R31,AC14,DO5,access,Security and audit zapisuje auditni stopu
+R32,AC1,DO1,access,HMI cte provozni data a stav soustavy
+R33,AC1,DO3,access,HMI cte alarmy a ridici povely
+R34,AC5,DO2,access,Command service cte sitovy model a konfiguraci
+R35,AC10,DO1,access,Historian cte provozni data a stav soustavy
+R36,AC10,DO3,access,Historian cte alarmy a ridici povely
+R37,TN1,TN6,association,Primarni lokalita hostuje real-time platformu
+R38,TN1,TN7,association,Primarni lokalita hostuje security and integration zone
+R39,TN1,TN8,association,Primarni lokalita hostuje data platformu
+R40,TN2,TN6,association,Zalozni lokalita hostuje real-time platformu
+R41,TN2,TN7,association,Zalozni lokalita hostuje security and integration zone
+R42,TN2,TN8,association,Zalozni lokalita hostuje data platformu
+R43,TN6,TS1,realization,Real-time platform realizuje HA runtime and OT connectivity
+R44,TN7,TS4,realization,Security and integration zone realizuje identity monitoring and time sync
+R45,TN8,TS3,realization,Data platform realizuje resilient storage and backup
+R46,TS1,AC1,serving,HA runtime obsluhuje HMI
+R47,TS1,AC3,serving,HA runtime obsluhuje real-time core
+R48,TS1,AC5,serving,HA runtime obsluhuje command and automation
+R49,TS1,AC7,serving,HA runtime obsluhuje workflow and analysis
+R50,TS3,AC10,serving,Resilient storage obsluhuje historian and reporting
+R51,TS3,AC11,serving,Resilient storage obsluhuje configuration and integration
+R52,TS4,AC11,serving,Identity monitoring and time sync obsluhuje configuration and integration
+R53,TS4,AC14,serving,Identity monitoring and time sync obsluhuje security and audit
+R54,TS4,AC5,serving,Identity monitoring and time sync obsluhuje command and automation

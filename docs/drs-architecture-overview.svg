@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
+  <style>
+    .title { font: 700 28px Arial, sans-serif; fill: #1f2937; }
+    .subtitle { font: 400 15px Arial, sans-serif; fill: #4b5563; }
+    .layer-title { font: 700 20px Arial, sans-serif; fill: #111827; }
+    .box-title { font: 700 15px Arial, sans-serif; fill: #111827; }
+    .box-text { font: 400 12px Arial, sans-serif; fill: #374151; }
+    .small { font: 400 11px Arial, sans-serif; fill: #4b5563; }
+    .line { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3 L0,6 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1080" fill="#f8fafc" />
+  <text x="36" y="42" class="title">DRS Simplified Architecture Overview</text>
+  <text x="36" y="68" class="subtitle">Presentation variant of the ArchiMate model. Aggregated blocks, one control authority, dual-site HA.</text>
+
+  <rect x="24" y="96" width="1552" height="180" rx="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" />
+  <text x="42" y="128" class="layer-title">Business Layer</text>
+
+  <rect x="56" y="152" width="280" height="92" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+  <text x="74" y="178" class="box-title">Roles</text>
+  <text x="74" y="202" class="box-text">Shift Dispatcher</text>
+  <text x="74" y="222" class="box-text">Emergency Coordinator</text>
+  <text x="74" y="242" class="box-text">Field Crew</text>
+
+  <rect x="388" y="144" width="470" height="108" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+  <text x="406" y="170" class="box-title">Business Services</text>
+  <text x="406" y="194" class="box-text">Real-time operation</text>
+  <text x="406" y="214" class="box-text">Emergency handling</text>
+  <text x="406" y="234" class="box-text">Switching, restoration, reporting and audit</text>
+
+  <rect x="910" y="144" width="600" height="108" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+  <text x="928" y="170" class="box-title">Core Functions</text>
+  <text x="928" y="194" class="box-text">Monitoring and evaluation</text>
+  <text x="928" y="214" class="box-text">Commanding and automatic regulation</text>
+  <text x="928" y="234" class="box-text">Restoration, switching and operating evidence</text>
+
+  <rect x="24" y="300" width="1552" height="330" rx="18" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" />
+  <text x="42" y="332" class="layer-title">Application Layer</text>
+
+  <rect x="72" y="356" width="300" height="88" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="90" y="382" class="box-title">Application Services</text>
+  <text x="90" y="406" class="box-text">Real-time operating support</text>
+  <text x="90" y="426" class="box-text">Emergency and restoration support</text>
+
+  <rect x="404" y="356" width="300" height="88" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="422" y="382" class="box-title">Application Services</text>
+  <text x="422" y="406" class="box-text">Reporting and assurance support</text>
+  <text x="422" y="426" class="box-text">Traceability and compliance</text>
+
+  <rect x="58" y="486" width="210" height="96" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="76" y="512" class="box-title">Dispatcher HMI</text>
+  <text x="76" y="536" class="box-text">Visualization and actions</text>
+  <text x="76" y="556" class="box-text">Alarm handling</text>
+
+  <rect x="286" y="486" width="220" height="96" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="304" y="512" class="box-title">Real-time Core</text>
+  <text x="304" y="536" class="box-text">Telemetry and state processing</text>
+  <text x="304" y="556" class="box-text">Alarm state</text>
+
+  <rect x="524" y="486" width="220" height="96" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="542" y="512" class="box-title">Command and Automation</text>
+  <text x="542" y="536" class="box-text">Validated commands</text>
+  <text x="542" y="556" class="box-text">Automatic reactions</text>
+
+  <rect x="762" y="486" width="220" height="96" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="780" y="512" class="box-title">Workflow and Analysis</text>
+  <text x="780" y="536" class="box-text">Switching and restoration</text>
+  <text x="780" y="556" class="box-text">Operator recommendations</text>
+
+  <rect x="1000" y="486" width="220" height="96" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="1018" y="512" class="box-title">Historian and Reporting</text>
+  <text x="1018" y="536" class="box-text">Replay and reporting</text>
+  <text x="1018" y="556" class="box-text">Historical analysis</text>
+
+  <rect x="1238" y="486" width="150" height="96" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="1256" y="512" class="box-title">Config and</text>
+  <text x="1256" y="532" class="box-title">Integration</text>
+  <text x="1256" y="556" class="box-text">Grid model and APIs</text>
+
+  <rect x="1406" y="486" width="150" height="96" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="1424" y="512" class="box-title">Security and Audit</text>
+  <text x="1424" y="536" class="box-text">Identity and evidence</text>
+  <text x="1424" y="556" class="box-text">Traceability</text>
+
+  <rect x="24" y="654" width="1552" height="126" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="42" y="686" class="layer-title">Data Layer</text>
+
+  <rect x="64" y="714" width="260" height="48" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2" />
+  <text x="84" y="744" class="box-title">Operational Data and Grid State</text>
+
+  <rect x="352" y="714" width="260" height="48" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2" />
+  <text x="372" y="744" class="box-title">Grid Model and Configuration</text>
+
+  <rect x="640" y="714" width="260" height="48" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2" />
+  <text x="660" y="744" class="box-title">Alarms and Control Commands</text>
+
+  <rect x="928" y="714" width="280" height="48" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2" />
+  <text x="948" y="744" class="box-title">Historical and Reporting Data</text>
+
+  <rect x="1236" y="714" width="260" height="48" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2" />
+  <text x="1256" y="744" class="box-title">Audit Trail</text>
+
+  <rect x="24" y="804" width="1552" height="232" rx="18" fill="#e5e7eb" stroke="#6b7280" stroke-width="2" />
+  <text x="42" y="836" class="layer-title">Technology Layer</text>
+
+  <rect x="64" y="860" width="310" height="70" rx="12" fill="#ffffff" stroke="#4b5563" stroke-width="2" />
+  <text x="84" y="888" class="box-title">PROD DC-A</text>
+  <text x="84" y="910" class="box-text">Active control authority</text>
+
+  <rect x="404" y="860" width="310" height="70" rx="12" fill="#ffffff" stroke="#4b5563" stroke-width="2" />
+  <text x="424" y="888" class="box-title">PROD DC-B / DR</text>
+  <text x="424" y="910" class="box-text">Hot standby and recovery</text>
+
+  <rect x="744" y="860" width="250" height="70" rx="12" fill="#ffffff" stroke="#4b5563" stroke-width="2" />
+  <text x="764" y="888" class="box-title">TEST / UAT</text>
+  <text x="764" y="910" class="box-text">Validation and drills</text>
+
+  <rect x="72" y="950" width="300" height="64" rx="12" fill="#ffffff" stroke="#4b5563" stroke-width="2" />
+  <text x="90" y="978" class="box-title">Real-time Platform</text>
+  <text x="90" y="998" class="box-text">Critical runtime for DRS applications</text>
+
+  <rect x="418" y="950" width="320" height="64" rx="12" fill="#ffffff" stroke="#4b5563" stroke-width="2" />
+  <text x="436" y="978" class="box-title">Security and Integration Zone</text>
+  <text x="436" y="998" class="box-text">Identity, controls and external interfaces</text>
+
+  <rect x="784" y="950" width="320" height="64" rx="12" fill="#ffffff" stroke="#4b5563" stroke-width="2" />
+  <text x="802" y="978" class="box-title">Data Platform and Storage</text>
+  <text x="802" y="998" class="box-text">Historian, reporting and resilient storage</text>
+
+  <rect x="1148" y="950" width="180" height="64" rx="12" fill="#ffffff" stroke="#4b5563" stroke-width="2" />
+  <text x="1166" y="978" class="box-title">HA Runtime</text>
+  <text x="1166" y="998" class="box-text">OT connectivity</text>
+
+  <rect x="1350" y="950" width="200" height="64" rx="12" fill="#ffffff" stroke="#4b5563" stroke-width="2" />
+  <text x="1368" y="978" class="box-title">Identity, Monitoring</text>
+  <text x="1368" y="998" class="box-text">Time sync and audit</text>
+
+  <path class="line" d="M622 252 L622 356" />
+  <path class="line" d="M1120 252 L1120 486" />
+  <path class="line" d="M396 582 L194 714" />
+  <path class="line" d="M634 582 L770 714" />
+  <path class="line" d="M1110 582 L1068 714" />
+  <path class="line" d="M1480 582 L1366 714" />
+  <path class="line" d="M194 762 L194 950" />
+  <path class="line" d="M482 762 L578 950" />
+  <path class="line" d="M1068 762 L944 950" />
+
+  <text x="1140" y="1046" class="small">Simplified view: detailed technical components were merged into a few stable architecture blocks.</text>
+</svg>

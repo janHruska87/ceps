@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="(new model)" id="id-8d9c500e7fce493aa347138290b8d558" version="5.0.0">
+  <folder name="Strategy" id="id-40fc90d3761943268f7ce7144768d7a9" type="strategy"/>
+  <folder name="Business" id="id-83c0d8e8b00243beabde8dc8995c16ae" type="business"/>
+  <folder name="Application" id="id-78f12ca6490c4216baff7c1926ad2de8" type="application"/>
+  <folder name="Technology &amp; Physical" id="id-e8f62dacd21649d39b562cd42e6c8851" type="technology"/>
+  <folder name="Motivation" id="id-5d8b8262f42f41cb96a2b24d35e5b19a" type="motivation"/>
+  <folder name="Implementation &amp; Migration" id="id-9f933061ec9a489badcf1a895673dabc" type="implementation_migration"/>
+  <folder name="Other" id="id-ed59df2107b343dbb4e6fd4c0ed7b779" type="other"/>
+  <folder name="Relations" id="id-ddce48e22fb04ca3b5e0ddcc1b7e2fbf" type="relations"/>
+  <folder name="Views" id="id-3169044e17d24455a2bc957b35634dad" type="diagrams">
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Default View" id="id-b15fefe3be1547b3ad2bbf6a952fa39c"/>
+  </folder>
+</archimate:model>

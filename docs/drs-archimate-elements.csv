@@ -1,0 +1,37 @@
+id,type,layer,name,description
+BA1,BusinessActor,Business,Provozovatel kriticke infrastruktury,Organizace odpovedna za bezpecny a spolehlivy provoz soustavy
+BR1,BusinessRole,Business,Smenovy dispecer,Operativne ridi soustavu a potvrzuje zasahy
+BR3,BusinessRole,Business,Koordinator mimoradnych stavu,Koordinuje krizove a obnovovaci scenare
+BR4,BusinessRole,Business,Terenni obsluha,Provadi fyzicke manipulace v technologii
+BS1,BusinessService,Business,Rizeni soustavy v realnem case,Bezpecne sledovani a rizeni soustavy v beznem provozu
+BS2,BusinessService,Business,Rizeni alarmu a mimoradnych stavu,Detekce eskalace a koordinace reakce
+BS3,BusinessService,Business,Manipulace a obnova provozu,Podpora planovanych i krizovych zasahu do site
+BS4,BusinessService,Business,Reporting a audit,Zpetna dohledatelnost provozu a souladu
+BF1,BusinessFunction,Business,Monitorovani a vyhodnoceni stavu,Prubezne sledovani soustavy a provoznich odchylek
+BF2,BusinessFunction,Business,Povelovani a automaticka regulace,Bezpecne vydani povelu a schvalene automaticke reakce
+BF3,BusinessFunction,Business,Rizeni obnovy a manipulaci,Koordinace prepinani obnovy a terennich zasahu
+BF4,BusinessFunction,Business,Provozni vyhodnoceni a audit,Provozni evidence a post-incident review
+AC1,ApplicationComponent,Application,Dispecerske HMI,Operaterske rozhrani pro sledovani stavu a zasahy
+AC3,ApplicationComponent,Application,Real-time Processing Core,Sber a zpracovani provoznich dat a alarmoveho stavu
+AC5,ApplicationComponent,Application,Command and Automation Service,Validace povelu a automaticke ridici reakce
+AC7,ApplicationComponent,Application,Workflow and Analysis Support,Podpora analyz manipulaci obnovy a doporuceni operatorovi
+AC10,ApplicationComponent,Application,Historian and Reporting,Historizace replay a provozni reporting
+AC11,ApplicationComponent,Application,Configuration and Integration Hub,Sitovy model konfigurace a integrace na okoli
+AC14,ApplicationComponent,Application,Security and Audit Services,Identity audit a bezpecnostni evidence
+AS1,ApplicationService,Application,Real-time operating support,Podpora online rizeni a operatorniho rozhodovani
+AS2,ApplicationService,Application,Emergency and restoration support,Podpora mimoradnych stavu manipulaci a obnovy
+AS3,ApplicationService,Application,Reporting and assurance support,Podpora reportingu souladu a auditni dohledatelnosti
+DO1,DataObject,Data,Provozni data a stav soustavy,Real-time telemetrie odvozeny stav a alarmove indikace
+DO2,DataObject,Data,Sitovy model a konfigurace,Schvaleny model soustavy a konfiguracni baseline
+DO3,DataObject,Data,Alarmy a ridici povely,Provozni udalosti ridici prikazy a workflow zaznamy
+DO4,DataObject,Data,Historicka a reportovaci data,Historicke casove rady replay a reportovaci vystupy
+DO5,DataObject,Data,Auditni stopa,Nemodifikovatelna bezpecnostni a provozni evidence
+TN1,Node,Technology,PROD DC-A,Aktivni ridici lokalita
+TN2,Node,Technology,PROD DC-B or DR,Hot-standby a disaster recovery lokalita
+TN3,Node,Technology,TEST or UAT,Oddelene prostredi pro test a akceptaci
+TN6,Node,Technology,Real-time Platform,Runtime vrstva pro kriticke aplikace DRS
+TN7,Node,Technology,Security and Integration Zone,Oddelena zona pro integrace identitu a bezpecnostni kontroly
+TN8,Node,Technology,Data Platform and Storage,Platforma pro historian reporting a odolne uloziste
+TS1,TechnologyService,Technology,HA Runtime and OT Connectivity,Redundantni beh aplikaci a bezpecna komunikace do OT
+TS3,TechnologyService,Technology,Resilient Storage and Backup,Odolne uloziste replikace a zaloha
+TS4,TechnologyService,Technology,Identity Monitoring and Time Sync,Identity monitoring audit a synchronizace casu

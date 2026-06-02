@@ -1,0 +1,835 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="DRS High-Level Architecture" id="id-drs-energy-dispatch-model" version="5.0.0">
+  <folder name="Strategy" id="id-e038c08ce60a41958a5d6228d8e18911" type="strategy"/>
+  <folder name="Business" id="id-dc2892aa42fe4e07ad5afca058d98e48" type="business">
+    <element xsi:type="archimate:BusinessActor" name="Provozovatel kriticke infrastruktury" id="BA1">
+      <documentation>Organizace odpovedna za 24x7 provoz soustavy</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessActor" name="Externi provozni partneri" id="BA2">
+      <documentation>Okolni dispecinky a spolupracujici organizace</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" name="Smenovy dispecer" id="BR1">
+      <documentation>Operativne ridi sit a vydava nebo potvrzuje zasahy</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" name="Vedouci smeny" id="BR2">
+      <documentation>Ridi eskalace a schvaluje zavazne zasahy</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" name="Koordinator mimoradnych stavu" id="BR3">
+      <documentation>Koordinuje krizove a havarijni stavy</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" name="Terenni obsluha" id="BR4">
+      <documentation>Provadi fyzicke zasahy v technologii</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessService" name="Dispecerske rizeni v realnem case" id="BS1">
+      <documentation>Bezpecne rizeni soustavy v beznem provozu</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessService" name="Rizeni alarmu a mimoradnych stavu" id="BS2">
+      <documentation>Detekce a koordinovana reakce na abnormality</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessService" name="Podpora planovanych manipulaci a odstatek" id="BS3">
+      <documentation>Rizene planovani a provedeni zasahu</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessService" name="Vyhodnoceni bezpecnosti provozu" id="BS4">
+      <documentation>Overeni limitu a scenaru N-1</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessService" name="Provozni reporting a audit" id="BS5">
+      <documentation>Zpetna dohledatelnost a regulatorni vystupy</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessFunction" name="Monitorovani stavu soustavy" id="BF1">
+      <documentation>Sledovani mereni stavu a topologie</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessFunction" name="Vydani a potvrzeni ridicich povelu" id="BF2">
+      <documentation>Bezpecne zadani a potvrzeni ridiciho zasahu</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessFunction" name="Automaticka regulace a ochranne zasahy" id="BF3">
+      <documentation>Predem definovane rychle reakce</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessFunction" name="Rizeni mimoradnych stavu" id="BF4">
+      <documentation>Eskalace a koordinace krizovych situaci</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessFunction" name="Koordinace manipulaci a odstatek" id="BF5">
+      <documentation>Planovane prepinani a provozni workflow</documentation>
+    </element>
+  </folder>
+  <folder name="Application" id="id-0d9af595171b43e5816ac7a125b15818" type="application">
+    <element xsi:type="archimate:ApplicationComponent" name="Dispecerske HMI" id="AC1">
+      <documentation>Operaterske rozhrani pro sledovani a zasahy</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="RT Telemetry Gateway" id="AC2">
+      <documentation>Sber provoznich dat z technologie</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Topology and State Processor" id="AC3">
+      <documentation>Vypocet provozniho obrazu site</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Alarm and Event Manager" id="AC4">
+      <documentation>Korelace a prioritizace alarmu</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Command Management" id="AC5">
+      <documentation>Validace autorizace a vydani povelu</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Automatic Control Engine" id="AC6">
+      <documentation>Automaticke ridici a ochranne logiky</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Contingency and Security Analysis" id="AC7">
+      <documentation>Analyzy N-1 a doporuceni zasahu</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Switching Workflow" id="AC8">
+      <documentation>Rizeni planovanych manipulacnich postupu</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Integration or API Hub" id="AC9">
+      <documentation>Integrace na okoli mimo core ridici cestu</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Historian" id="AC10">
+      <documentation>Ukladani historickych casovych rad</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Configuration and Asset Repository" id="AC11">
+      <documentation>Sitovy model a konfiguracni baseline</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Reporting and Analytics Mart" id="AC12">
+      <documentation>Reporty dashboardy a regulatorni vystupy</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="IAM or PKI Adapter" id="AC13">
+      <documentation>Vazba na identity role a certifikaty</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Audit Log Service" id="AC14">
+      <documentation>Nemodifikovatelna auditni stopa</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Real-time vizualizace a ovladani" id="AS1">
+      <documentation>Poskytovani aktualniho provozniho obrazu operatorovi</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Detekce alarmu a korelace udalosti" id="AS2">
+      <documentation>Zpracovani alarmu a priorit</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Bezpecne zpracovani povelu" id="AS3">
+      <documentation>Validovany a auditovatelny command path</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Automaticka regulace" id="AS4">
+      <documentation>Preddefinovane rychle reakce a regulace</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Analyza N-1 a contingency" id="AS5">
+      <documentation>Posouzeni rizik a doporuceni</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Sprava manipulacnich postupu" id="AS6">
+      <documentation>Workflow planovanych prepinani</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Historizace a replay" id="AS7">
+      <documentation>Dlouhodobe ulozeni a rekonstrukce provozu</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Reporting a integracni rozhrani" id="AS8">
+      <documentation>Bezpecne publikovani dat do okoli</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Real-time mereni" id="DO1">
+      <documentation>Telemetrie a provozni analogove a stavove hodnoty</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Stav zarizeni" id="DO2">
+      <documentation>Odvozeny aktualni stav prvku a topologie</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Sitovy model a topologie" id="DO3">
+      <documentation>Konfiguracni model soustavy</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Alarm nebo udalost" id="DO4">
+      <documentation>Detekovana abnormalita nebo provozni udalost</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Ridici povel" id="DO5">
+      <documentation>Auditovatelny povel do technologie</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Manipulacni plan" id="DO6">
+      <documentation>Planovany postup prepinani nebo odstavek</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Bezpecnostni scenar" id="DO7">
+      <documentation>N-1 nebo contingency pripad</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Historicka casova rada" id="DO8">
+      <documentation>Dlouhodobe ulozena mereni a stavy</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Konfiguracni baseline" id="DO9">
+      <documentation>Schvalena verze konfigurace</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Auditni stopa" id="DO10">
+      <documentation>Forenzni zaznam o akcich a zmenach</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationInteraction" name="Application Interaction" id="id-acd2f39633aa46379311c2ffa7285e4c"/>
+  </folder>
+  <folder name="Technology &amp; Physical" id="id-3396bd4b846e4eb48484cbbce87a0dc4" type="technology">
+    <element xsi:type="archimate:Node" name="PROD DC-A" id="TN1">
+      <documentation>Aktivni ridici lokalita</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="PROD DC-B" id="TN2">
+      <documentation>Hot-standby a disaster recovery lokalita</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="TEST or UAT" id="TN3">
+      <documentation>Oddelene prostredi pro test a akceptaci</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Virtualization Cluster A" id="TN4">
+      <documentation>Compute cluster v primarni lokalite</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Virtualization Cluster B" id="TN5">
+      <documentation>Compute cluster v zalozni lokalite</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Real-time Application Cluster" id="TN6">
+      <documentation>Redundantni vrstva pro core aplikace</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Integration DMZ" id="TN7">
+      <documentation>Bezpecna integracni zona</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Historian Cluster" id="TN8">
+      <documentation>Data vrstva pro casove rady a replay</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="SAN or NVMe Storage" id="TN9">
+      <documentation>Sdilene a vysoce dostupne uloziste</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="WORM Backup Vault" id="TN10">
+      <documentation>Immutable audit a zalohovaci uloziste</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Monitoring and SIEM" id="TN11">
+      <documentation>Centralni dohled a bezpecnostni korelace</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="IAM AD PKI Platform" id="TN12">
+      <documentation>Identity provider a certifikatova infrastruktura</documentation>
+    </element>
+    <element xsi:type="archimate:SystemSoftware" name="Dual OT Network and Firewalls" id="TN13">
+      <documentation>Redundantni sitove cesty a segmentace</documentation>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="Time Synchronization Service" id="TN14">
+      <documentation>Presna a monitorovana casova synchronizace</documentation>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="HA Compute Platform" id="TS1">
+      <documentation>Virtualizovana nebo dedikovana provozni kapacita</documentation>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="Secure OT IT Connectivity" id="TS2">
+      <documentation>Oddelena a filtrovana komunikace mezi zonami</documentation>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="Resilient Storage Service" id="TS3">
+      <documentation>Odolne uloziste pro state historian a audit</documentation>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="Identity and Certificate Service" id="TS4">
+      <documentation>Autentizace autorizace a certifikaty</documentation>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="Monitoring Logging and Recovery" id="TS5">
+      <documentation>Dohled alerting audit a obnova</documentation>
+    </element>
+  </folder>
+  <folder name="Motivation" id="id-e2d91e24d0c74e76af9f47ccaaca31f8" type="motivation"/>
+  <folder name="Implementation &amp; Migration" id="id-7b8871609dfe42a6b5401ff2af755e3e" type="implementation_migration"/>
+  <folder name="Other" id="id-50939232371245cfb973bfba126e05d3" type="other"/>
+  <folder name="Relations" id="id-c705fd8e1200431897dc2854dc2be728" type="relations">
+    <element xsi:type="archimate:AssignmentRelationship" id="R1" source="BA1" target="BR1">
+      <documentation>Organizace vykonava roli smenoveho dispecera</documentation>
+    </element>
+    <element xsi:type="archimate:AssignmentRelationship" id="R2" source="BA1" target="BR2">
+      <documentation>Organizace vykonava roli vedouciho smeny</documentation>
+    </element>
+    <element xsi:type="archimate:AssignmentRelationship" id="R3" source="BA1" target="BR3">
+      <documentation>Organizace vykonava roli koordinatora mimoradnych stavu</documentation>
+    </element>
+    <element xsi:type="archimate:AssignmentRelationship" id="R4" source="BA1" target="BR4">
+      <documentation>Organizace vykonava roli terenni obsluhy</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R5" source="BF1" target="BS1">
+      <documentation>Monitorovani stavu realizuje dispecerske rizeni</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R6" source="BF2" target="BS1">
+      <documentation>Vydani povelu realizuje dispecerske rizeni</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R7" source="BF3" target="BS1">
+      <documentation>Automaticka regulace podporuje dispecerske rizeni</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R8" source="BF4" target="BS2">
+      <documentation>Rizeni mimoradnych stavu realizuje alarmovou a krizovou sluzbu</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R9" source="BF5" target="BS3">
+      <documentation>Koordinace manipulaci realizuje podporu odstatek</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R10" source="BF1" target="BS4">
+      <documentation>Monitorovani stavu prispiva k vyhodnoceni bezpecnosti</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R11" source="BS1" target="BR1">
+      <documentation>Dispecerske rizeni slouzi smenovemu dispecerovi</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R12" source="BS2" target="BR3">
+      <documentation>Rizeni mimoradnych stavu slouzi koordinatorovi</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R13" source="BS3" target="BR4">
+      <documentation>Podpora manipulaci slouzi terenni obsluze</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R14" source="BS4" target="BR2">
+      <documentation>Vyhodnoceni bezpecnosti slouzi vedoucimu smeny</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R15" source="BS5" target="BA2">
+      <documentation>Reporting a audit slouzi externim provoznim partnerum</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R16" source="AC1" target="AS1">
+      <documentation>HMI realizuje real-time vizualizaci a ovladani</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R17" source="AC4" target="AS2">
+      <documentation>Alarm manager realizuje detekci alarmu</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R18" source="AC5" target="AS3">
+      <documentation>Command management realizuje bezpecne zpracovani povelu</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R19" source="AC6" target="AS4">
+      <documentation>Automatic control engine realizuje automatickou regulaci</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R20" source="AC7" target="AS5">
+      <documentation>Analysis realizuje contingency analyzy</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R21" source="AC8" target="AS6">
+      <documentation>Workflow realizuje spravu manipulacnich postupu</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R22" source="AC10" target="AS7">
+      <documentation>Historian realizuje historizaci a replay</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R23" source="AC9" target="AS8">
+      <documentation>Integration hub realizuje reporting a integracni rozhrani</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R24" source="AS1" target="BS1">
+      <documentation>Real-time vizualizace podporuje dispecerske rizeni</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R25" source="AS2" target="BS2">
+      <documentation>Alarmova sluzba podporuje krizovou sluzbu</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R26" source="AS3" target="BS1">
+      <documentation>Bezpecna povelova cesta podporuje dispecerske rizeni</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R27" source="AS4" target="BS1">
+      <documentation>Automaticka regulace podporuje dispecerske rizeni</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R28" source="AS5" target="BS4">
+      <documentation>Analyza N-1 podporuje vyhodnoceni bezpecnosti</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R29" source="AS6" target="BS3">
+      <documentation>Workflow podporuje planovane manipulace</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R30" source="AS7" target="BS5">
+      <documentation>Historizace podporuje reporting a audit</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R31" source="AS8" target="BS5">
+      <documentation>Integracni rozhrani podporuje reporting a okoli</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R32" source="AC2" target="DO1">
+      <documentation>Gateway zapisuje real-time mereni</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R33" source="AC3" target="DO1" accessType="1">
+      <documentation>State processor cte real-time mereni</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R34" source="AC3" target="DO2">
+      <documentation>State processor vytvari stav zarizeni</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R35" source="AC11" target="DO3" accessType="3">
+      <documentation>Konfiguracni repozitar spravuje sitovy model</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R36" source="AC4" target="DO4">
+      <documentation>Alarm manager vytvari alarmy a udalosti</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R37" source="AC5" target="DO5" accessType="3">
+      <documentation>Command management spravuje ridici povely</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R38" source="AC8" target="DO6" accessType="3">
+      <documentation>Workflow spravuje manipulacni plan</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R39" source="AC7" target="DO7" accessType="3">
+      <documentation>Analysis spravuje contingency scenare</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R40" source="AC10" target="DO8">
+      <documentation>Historian uklada historicke casove rady</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R41" source="AC11" target="DO9" accessType="3">
+      <documentation>Konfiguracni repozitar drzi baseline</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R42" source="AC14" target="DO10">
+      <documentation>Audit log service zapisuje auditni stopu</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R43" source="AC3" target="DO3" accessType="1">
+      <documentation>State processor cte sitovy model</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R44" source="AC1" target="DO2" accessType="1">
+      <documentation>HMI cte stav zarizeni</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R45" source="AC1" target="DO4" accessType="1">
+      <documentation>HMI cte alarmy a udalosti</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="R46" source="AC14" target="DO5" accessType="1">
+      <documentation>Audit log cte metadata ridiciho povelu pro audit</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R47" source="TN1" target="TN4">
+      <documentation>Primarni lokalita hostuje virtualization cluster A</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R48" source="TN2" target="TN5">
+      <documentation>Zalozni lokalita hostuje virtualization cluster B</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R49" source="TN4" target="TN6">
+      <documentation>Cluster A hostuje real-time app cluster</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R50" source="TN5" target="TN6">
+      <documentation>Cluster B hostuje real-time app cluster</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R51" source="TN1" target="TN7">
+      <documentation>Primarni lokalita hostuje integration DMZ</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R52" source="TN2" target="TN7">
+      <documentation>Zalozni lokalita hostuje integration DMZ</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R53" source="TN1" target="TN8">
+      <documentation>Primarni lokalita hostuje historian cluster</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R54" source="TN2" target="TN8">
+      <documentation>Zalozni lokalita hostuje historian cluster</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R55" source="TN1" target="TN9">
+      <documentation>Primarni lokalita hostuje sdilene uloziste</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R56" source="TN2" target="TN9">
+      <documentation>Zalozni lokalita hostuje sdilene uloziste</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R57" source="TN2" target="TN10">
+      <documentation>DR lokalita hostuje immutable backup vault</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R58" source="TN1" target="TN11">
+      <documentation>Primarni lokalita je napojena na monitoring a SIEM</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R59" source="TN1" target="TN12">
+      <documentation>Primarni lokalita je napojena na IAM AD PKI platformu</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R60" source="TN1" target="TN13">
+      <documentation>Primarni lokalita pouziva redundantni OT sit a firewally</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="R61" source="TN2" target="TN13">
+      <documentation>Zalozni lokalita pouziva redundantni OT sit a firewally</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R62" source="TN4" target="TS1">
+      <documentation>Virtualization cluster A realizuje HA compute platform</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R63" source="TN7" target="TS2">
+      <documentation>Integration DMZ realizuje secure connectivity</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R64" source="TN9" target="TS3">
+      <documentation>Sdilene uloziste realizuje resilient storage service</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R65" source="TN12" target="TS4">
+      <documentation>IAM AD PKI platforma realizuje identity and certificate service</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R66" source="TN11" target="TS5">
+      <documentation>Monitoring and SIEM realizuje monitoring logging and recovery</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R67" source="TS1" target="AC1">
+      <documentation>HA compute obsluhuje HMI</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R68" source="TS1" target="AC3">
+      <documentation>HA compute obsluhuje state processor</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R69" source="TS1" target="AC4">
+      <documentation>HA compute obsluhuje alarm manager</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R70" source="TS1" target="AC5">
+      <documentation>HA compute obsluhuje command management</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R71" source="TS1" target="AC6">
+      <documentation>HA compute obsluhuje automatic control</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R72" source="TS2" target="AC2">
+      <documentation>Secure connectivity obsluhuje telemetry gateway</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R73" source="TS2" target="AC9">
+      <documentation>Secure connectivity obsluhuje integration hub</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R74" source="TS3" target="AC10">
+      <documentation>Resilient storage obsluhuje historian</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R75" source="TS3" target="AC11">
+      <documentation>Resilient storage obsluhuje konfiguracni repozitar</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R76" source="TS4" target="AC13">
+      <documentation>Identity service obsluhuje IAM adapter</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R77" source="TS5" target="AC14">
+      <documentation>Monitoring logging and recovery obsluhuje audit</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R78" source="TN14" target="AC2">
+      <documentation>Time sync slouzi telemetry vrstve</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R79" source="TN14" target="AC5">
+      <documentation>Time sync slouzi povelove ceste</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="R80" source="TN14" target="AC14">
+      <documentation>Time sync slouzi auditni stope</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="R81" source="TN5" target="TS1">
+      <documentation>Virtualization cluster B realizuje HA compute platform</documentation>
+    </element>
+  </folder>
+  <folder name="Views" id="id-c3a6947f00194da8b04b6beaf27357f2" type="diagrams">
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Business Context View" id="id-view-business-context">
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BA1" archimateElement="BA1">
+        <bounds x="588" y="528" width="210" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R1" source="id-node-business-context-BA1" target="id-node-business-context-BR1" archimateRelationship="R1"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R2" source="id-node-business-context-BA1" target="id-node-business-context-BR2" archimateRelationship="R2"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R3" source="id-node-business-context-BA1" target="id-node-business-context-BR3" archimateRelationship="R3"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R4" source="id-node-business-context-BA1" target="id-node-business-context-BR4" archimateRelationship="R4"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BA2" targetConnections="id-conn-business-context-R15" archimateElement="BA2">
+        <bounds x="1632" y="516" width="210" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BR1" targetConnections="id-conn-business-context-R1 id-conn-business-context-R11" archimateElement="BR1">
+        <bounds x="409" y="296" width="210" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BR2" targetConnections="id-conn-business-context-R2 id-conn-business-context-R14" archimateElement="BR2">
+        <bounds x="144" y="296" width="210" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BR3" targetConnections="id-conn-business-context-R3 id-conn-business-context-R12" archimateElement="BR3">
+        <bounds x="721" y="296" width="210" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BR4" targetConnections="id-conn-business-context-R4 id-conn-business-context-R13" archimateElement="BR4">
+        <bounds x="1033" y="296" width="210" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BS1" targetConnections="id-conn-business-context-R5 id-conn-business-context-R6 id-conn-business-context-R7" archimateElement="BS1">
+        <bounds x="396" y="156" width="260" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R11" source="id-node-business-context-BS1" target="id-node-business-context-BR1" archimateRelationship="R11"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BS2" targetConnections="id-conn-business-context-R8" archimateElement="BS2">
+        <bounds x="708" y="156" width="260" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R12" source="id-node-business-context-BS2" target="id-node-business-context-BR3" archimateRelationship="R12"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BS3" targetConnections="id-conn-business-context-R9" archimateElement="BS3">
+        <bounds x="1033" y="156" width="260" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R13" source="id-node-business-context-BS3" target="id-node-business-context-BR4" archimateRelationship="R13"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BS4" targetConnections="id-conn-business-context-R10" archimateElement="BS4">
+        <bounds x="108" y="156" width="260" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R14" source="id-node-business-context-BS4" target="id-node-business-context-BR2" archimateRelationship="R14"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BS5" archimateElement="BS5">
+        <bounds x="1632" y="156" width="260" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R15" source="id-node-business-context-BS5" target="id-node-business-context-BA2" archimateRelationship="R15"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BF1" archimateElement="BF1">
+        <bounds x="108" y="24" width="260" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R5" source="id-node-business-context-BF1" target="id-node-business-context-BS1" archimateRelationship="R5"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R10" source="id-node-business-context-BF1" target="id-node-business-context-BS4" archimateRelationship="R10"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BF2" archimateElement="BF2">
+        <bounds x="396" y="24" width="260" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R6" source="id-node-business-context-BF2" target="id-node-business-context-BS1" archimateRelationship="R6"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BF3" archimateElement="BF3">
+        <bounds x="696" y="24" width="260" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R7" source="id-node-business-context-BF3" target="id-node-business-context-BS1" archimateRelationship="R7"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BF4" archimateElement="BF4">
+        <bounds x="1008" y="24" width="260" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R8" source="id-node-business-context-BF4" target="id-node-business-context-BS2" archimateRelationship="R8"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-business-context-BF5" archimateElement="BF5">
+        <bounds x="1320" y="36" width="260" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-business-context-R9" source="id-node-business-context-BF5" target="id-node-business-context-BS3" archimateRelationship="R9"/>
+      </child>
+      <documentation>Business roles, services and functions of the DRS operating model.</documentation>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Application Cooperation View" id="id-view-application-cooperation">
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-BS1" targetConnections="id-conn-application-cooperation-R24 id-conn-application-cooperation-R26 id-conn-application-cooperation-R27" archimateElement="BS1">
+        <bounds x="1153" y="261" width="240" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-BS2" targetConnections="id-conn-application-cooperation-R25" archimateElement="BS2">
+        <bounds x="19" y="264" width="240" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-BS3" targetConnections="id-conn-application-cooperation-R29" archimateElement="BS3">
+        <bounds x="1670" y="261" width="240" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-BS4" targetConnections="id-conn-application-cooperation-R28" archimateElement="BS4">
+        <bounds x="300" y="264" width="240" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-BS5" targetConnections="id-conn-application-cooperation-R30 id-conn-application-cooperation-R31" archimateElement="BS5">
+        <bounds x="852" y="261" width="240" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AS1" targetConnections="id-conn-application-cooperation-R16" archimateElement="AS1">
+        <bounds x="1163" y="144" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R24" source="id-node-application-cooperation-AS1" target="id-node-application-cooperation-BS1" archimateRelationship="R24"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AS2" targetConnections="id-conn-application-cooperation-R17" archimateElement="AS2">
+        <bounds x="36" y="372" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R25" source="id-node-application-cooperation-AS2" target="id-node-application-cooperation-BS2" archimateRelationship="R25"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AS3" targetConnections="id-conn-application-cooperation-R18" archimateElement="AS3">
+        <bounds x="1173" y="372" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R26" source="id-node-application-cooperation-AS3" target="id-node-application-cooperation-BS1" archimateRelationship="R26"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AS4" targetConnections="id-conn-application-cooperation-R19" archimateElement="AS4">
+        <bounds x="1416" y="372" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R27" source="id-node-application-cooperation-AS4" target="id-node-application-cooperation-BS1" archimateRelationship="R27"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AS5" targetConnections="id-conn-application-cooperation-R20" archimateElement="AS5">
+        <bounds x="310" y="372" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R28" source="id-node-application-cooperation-AS5" target="id-node-application-cooperation-BS4" archimateRelationship="R28"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AS6" targetConnections="id-conn-application-cooperation-R21" archimateElement="AS6">
+        <bounds x="1680" y="372" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R29" source="id-node-application-cooperation-AS6" target="id-node-application-cooperation-BS3" archimateRelationship="R29"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AS7" targetConnections="id-conn-application-cooperation-R22" archimateElement="AS7">
+        <bounds x="612" y="372" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R30" source="id-node-application-cooperation-AS7" target="id-node-application-cooperation-BS5" archimateRelationship="R30"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AS8" targetConnections="id-conn-application-cooperation-R23" archimateElement="AS8">
+        <bounds x="875" y="372" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R31" source="id-node-application-cooperation-AS8" target="id-node-application-cooperation-BS5" archimateRelationship="R31"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC1" archimateElement="AC1">
+        <bounds x="1440" y="144" width="205" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R16" source="id-node-application-cooperation-AC1" target="id-node-application-cooperation-AS1" archimateRelationship="R16"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC2" archimateElement="AC2">
+        <bounds x="36" y="756" width="205" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC3" archimateElement="AC3">
+        <bounds x="516" y="756" width="205" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC4" archimateElement="AC4">
+        <bounds x="43" y="468" width="205" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R17" source="id-node-application-cooperation-AC4" target="id-node-application-cooperation-AS2" archimateRelationship="R17"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC5" archimateElement="AC5">
+        <bounds x="1188" y="492" width="205" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R18" source="id-node-application-cooperation-AC5" target="id-node-application-cooperation-AS3" archimateRelationship="R18"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC6" archimateElement="AC6">
+        <bounds x="1423" y="492" width="205" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R19" source="id-node-application-cooperation-AC6" target="id-node-application-cooperation-AS4" archimateRelationship="R19"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC7" archimateElement="AC7">
+        <bounds x="317" y="468" width="205" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R20" source="id-node-application-cooperation-AC7" target="id-node-application-cooperation-AS5" archimateRelationship="R20"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC8" archimateElement="AC8">
+        <bounds x="1680" y="492" width="205" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R21" source="id-node-application-cooperation-AC8" target="id-node-application-cooperation-AS6" archimateRelationship="R21"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC9" archimateElement="AC9">
+        <bounds x="882" y="468" width="205" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R23" source="id-node-application-cooperation-AC9" target="id-node-application-cooperation-AS8" archimateRelationship="R23"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC11" archimateElement="AC11">
+        <bounds x="36" y="660" width="205" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC12" archimateElement="AC12">
+        <bounds x="276" y="660" width="205" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC13" archimateElement="AC13">
+        <bounds x="276" y="756" width="205" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC14" archimateElement="AC14">
+        <bounds x="516" y="660" width="205" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-application-cooperation-AC10" archimateElement="AC10">
+        <bounds x="619" y="468" width="205" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-application-cooperation-R22" source="id-node-application-cooperation-AC10" target="id-node-application-cooperation-AS7" archimateRelationship="R22"/>
+      </child>
+      <documentation>Business-to-application traceability and application cooperation in the DRS core.</documentation>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Data and Information View" id="id-view-data-and-information">
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-AC1" archimateElement="AC1">
+        <bounds x="96" y="444" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R44" source="id-node-data-and-information-AC1" target="id-node-data-and-information-DO2" archimateRelationship="R44"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R45" source="id-node-data-and-information-AC1" target="id-node-data-and-information-DO4" archimateRelationship="R45"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-AC2" archimateElement="AC2">
+        <bounds x="1138" y="324" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R32" source="id-node-data-and-information-AC2" target="id-node-data-and-information-DO1" archimateRelationship="R32"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-AC3" archimateElement="AC3">
+        <bounds x="816" y="444" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R33" source="id-node-data-and-information-AC3" target="id-node-data-and-information-DO1" archimateRelationship="R33"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R34" source="id-node-data-and-information-AC3" target="id-node-data-and-information-DO2" archimateRelationship="R34"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R43" source="id-node-data-and-information-AC3" target="id-node-data-and-information-DO3" archimateRelationship="R43"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-AC4" archimateElement="AC4">
+        <bounds x="509" y="336" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R36" source="id-node-data-and-information-AC4" target="id-node-data-and-information-DO4" archimateRelationship="R36"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-AC5" archimateElement="AC5">
+        <bounds x="509" y="111" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R37" source="id-node-data-and-information-AC5" target="id-node-data-and-information-DO5" archimateRelationship="R37"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-AC7" archimateElement="AC7">
+        <bounds x="96" y="816" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R39" source="id-node-data-and-information-AC7" target="id-node-data-and-information-DO7" archimateRelationship="R39"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-AC8" archimateElement="AC8">
+        <bounds x="96" y="624" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R38" source="id-node-data-and-information-AC8" target="id-node-data-and-information-DO6" archimateRelationship="R38"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-AC10" archimateElement="AC10">
+        <bounds x="96" y="720" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R40" source="id-node-data-and-information-AC10" target="id-node-data-and-information-DO8" archimateRelationship="R40"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-AC11" archimateElement="AC11">
+        <bounds x="816" y="672" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R35" source="id-node-data-and-information-AC11" target="id-node-data-and-information-DO3" archimateRelationship="R35"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R41" source="id-node-data-and-information-AC11" target="id-node-data-and-information-DO9" archimateRelationship="R41"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-AC14" archimateElement="AC14">
+        <bounds x="101" y="216" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R42" source="id-node-data-and-information-AC14" target="id-node-data-and-information-DO10" archimateRelationship="R42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-data-and-information-R46" source="id-node-data-and-information-AC14" target="id-node-data-and-information-DO5" archimateRelationship="R46"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-DO1" targetConnections="id-conn-data-and-information-R32 id-conn-data-and-information-R33" archimateElement="DO1">
+        <bounds x="1128" y="444" width="260" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-DO2" targetConnections="id-conn-data-and-information-R34 id-conn-data-and-information-R44" archimateElement="DO2">
+        <bounds x="504" y="444" width="260" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-DO3" targetConnections="id-conn-data-and-information-R35 id-conn-data-and-information-R43" archimateElement="DO3">
+        <bounds x="811" y="564" width="260" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-DO4" targetConnections="id-conn-data-and-information-R36 id-conn-data-and-information-R45" archimateElement="DO4">
+        <bounds x="91" y="336" width="260" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-DO5" targetConnections="id-conn-data-and-information-R37 id-conn-data-and-information-R46" archimateElement="DO5">
+        <bounds x="96" y="111" width="260" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-DO6" targetConnections="id-conn-data-and-information-R38" archimateElement="DO6">
+        <bounds x="504" y="624" width="260" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-DO7" targetConnections="id-conn-data-and-information-R39" archimateElement="DO7">
+        <bounds x="499" y="816" width="260" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-DO8" targetConnections="id-conn-data-and-information-R40" archimateElement="DO8">
+        <bounds x="504" y="720" width="260" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-DO9" targetConnections="id-conn-data-and-information-R41" archimateElement="DO9">
+        <bounds x="1152" y="672" width="260" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-data-and-information-DO10" targetConnections="id-conn-data-and-information-R42" archimateElement="DO10">
+        <bounds x="509" y="216" width="260" height="70"/>
+      </child>
+      <documentation>Application access to operational, historical and configuration data objects.</documentation>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Technology and Deployment View" id="id-view-technology-deployment">
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN1" archimateElement="TN1">
+        <bounds x="70" y="30" width="320" height="80"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R47" source="id-node-technology-deployment-TN1" target="id-node-technology-deployment-TN4" archimateRelationship="R47"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R51" source="id-node-technology-deployment-TN1" target="id-node-technology-deployment-TN7" archimateRelationship="R51"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R53" source="id-node-technology-deployment-TN1" target="id-node-technology-deployment-TN8" archimateRelationship="R53"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R55" source="id-node-technology-deployment-TN1" target="id-node-technology-deployment-TN9" archimateRelationship="R55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R58" source="id-node-technology-deployment-TN1" target="id-node-technology-deployment-TN11" archimateRelationship="R58"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R59" source="id-node-technology-deployment-TN1" target="id-node-technology-deployment-TN12" archimateRelationship="R59"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R60" source="id-node-technology-deployment-TN1" target="id-node-technology-deployment-TN13" archimateRelationship="R60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN2" archimateElement="TN2">
+        <bounds x="1056" y="30" width="320" height="80"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R48" source="id-node-technology-deployment-TN2" target="id-node-technology-deployment-TN5" archimateRelationship="R48"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R52" source="id-node-technology-deployment-TN2" target="id-node-technology-deployment-TN7" archimateRelationship="R52"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R54" source="id-node-technology-deployment-TN2" target="id-node-technology-deployment-TN8" archimateRelationship="R54"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R56" source="id-node-technology-deployment-TN2" target="id-node-technology-deployment-TN9" archimateRelationship="R56"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R57" source="id-node-technology-deployment-TN2" target="id-node-technology-deployment-TN10" archimateRelationship="R57"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R61" source="id-node-technology-deployment-TN2" target="id-node-technology-deployment-TN13" archimateRelationship="R61"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN3" archimateElement="TN3">
+        <bounds x="1453" y="36" width="320" height="80"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN4" targetConnections="id-conn-technology-deployment-R47" archimateElement="TN4">
+        <bounds x="200" y="144" width="230" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R49" source="id-node-technology-deployment-TN4" target="id-node-technology-deployment-TN6" archimateRelationship="R49"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R62" source="id-node-technology-deployment-TN4" target="id-node-technology-deployment-TS1" archimateRelationship="R62"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN5" targetConnections="id-conn-technology-deployment-R48" archimateElement="TN5">
+        <bounds x="528" y="156" width="230" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R50" source="id-node-technology-deployment-TN5" target="id-node-technology-deployment-TN6" archimateRelationship="R50"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R81" source="id-node-technology-deployment-TN5" target="id-node-technology-deployment-TS1" archimateRelationship="R81"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN6" targetConnections="id-conn-technology-deployment-R49 id-conn-technology-deployment-R50" archimateElement="TN6">
+        <bounds x="576" y="264" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN7" targetConnections="id-conn-technology-deployment-R51 id-conn-technology-deployment-R52" archimateElement="TN7">
+        <bounds x="1200" y="156" width="230" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R63" source="id-node-technology-deployment-TN7" target="id-node-technology-deployment-TS2" archimateRelationship="R63"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN9" targetConnections="id-conn-technology-deployment-R55 id-conn-technology-deployment-R56" archimateElement="TN9">
+        <bounds x="827" y="180" width="230" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R64" source="id-node-technology-deployment-TN9" target="id-node-technology-deployment-TS3" archimateRelationship="R64"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN10" targetConnections="id-conn-technology-deployment-R57" archimateElement="TN10">
+        <bounds x="876" y="287" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN11" targetConnections="id-conn-technology-deployment-R58" archimateElement="TN11">
+        <bounds x="1164" y="276" width="230" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R66" source="id-node-technology-deployment-TN11" target="id-node-technology-deployment-TS5" archimateRelationship="R66"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN12" targetConnections="id-conn-technology-deployment-R59" archimateElement="TN12">
+        <bounds x="40" y="356" width="230" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R65" source="id-node-technology-deployment-TN12" target="id-node-technology-deployment-TS4" archimateRelationship="R65"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN13" targetConnections="id-conn-technology-deployment-R60 id-conn-technology-deployment-R61" archimateElement="TN13">
+        <bounds x="1548" y="213" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN14" archimateElement="TN14">
+        <bounds x="536" y="356" width="230" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R78" source="id-node-technology-deployment-TN14" target="id-node-technology-deployment-AC2" archimateRelationship="R78"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R79" source="id-node-technology-deployment-TN14" target="id-node-technology-deployment-AC5" archimateRelationship="R79"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R80" source="id-node-technology-deployment-TN14" target="id-node-technology-deployment-AC14" archimateRelationship="R80"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TS1" targetConnections="id-conn-technology-deployment-R62 id-conn-technology-deployment-R81" archimateElement="TS1">
+        <bounds x="230" y="264" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R67" source="id-node-technology-deployment-TS1" target="id-node-technology-deployment-AC1" archimateRelationship="R67"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R68" source="id-node-technology-deployment-TS1" target="id-node-technology-deployment-AC3" archimateRelationship="R68"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R69" source="id-node-technology-deployment-TS1" target="id-node-technology-deployment-AC4" archimateRelationship="R69"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R70" source="id-node-technology-deployment-TS1" target="id-node-technology-deployment-AC5" archimateRelationship="R70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R71" source="id-node-technology-deployment-TS1" target="id-node-technology-deployment-AC6" archimateRelationship="R71"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TS2" targetConnections="id-conn-technology-deployment-R63" archimateElement="TS2">
+        <bounds x="180" y="468" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R72" source="id-node-technology-deployment-TS2" target="id-node-technology-deployment-AC2" archimateRelationship="R72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R73" source="id-node-technology-deployment-TS2" target="id-node-technology-deployment-AC9" archimateRelationship="R73"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TS3" targetConnections="id-conn-technology-deployment-R64" archimateElement="TS3">
+        <bounds x="720" y="499" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R74" source="id-node-technology-deployment-TS3" target="id-node-technology-deployment-AC10" archimateRelationship="R74"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R75" source="id-node-technology-deployment-TS3" target="id-node-technology-deployment-AC11" archimateRelationship="R75"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TS4" targetConnections="id-conn-technology-deployment-R65" archimateElement="TS4">
+        <bounds x="960" y="430" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R76" source="id-node-technology-deployment-TS4" target="id-node-technology-deployment-AC13" archimateRelationship="R76"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TS5" targetConnections="id-conn-technology-deployment-R66" archimateElement="TS5">
+        <bounds x="1240" y="430" width="250" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-conn-technology-deployment-R77" source="id-node-technology-deployment-TS5" target="id-node-technology-deployment-AC14" archimateRelationship="R77"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-AC1" targetConnections="id-conn-technology-deployment-R67" archimateElement="AC1">
+        <bounds x="40" y="600" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-AC2" targetConnections="id-conn-technology-deployment-R72 id-conn-technology-deployment-R78" archimateElement="AC2">
+        <bounds x="288" y="600" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-AC3" targetConnections="id-conn-technology-deployment-R68" archimateElement="AC3">
+        <bounds x="536" y="600" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-AC4" targetConnections="id-conn-technology-deployment-R69" archimateElement="AC4">
+        <bounds x="784" y="600" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-AC5" targetConnections="id-conn-technology-deployment-R70 id-conn-technology-deployment-R79" archimateElement="AC5">
+        <bounds x="1453" y="688" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-AC6" targetConnections="id-conn-technology-deployment-R71" archimateElement="AC6">
+        <bounds x="288" y="688" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-AC9" targetConnections="id-conn-technology-deployment-R73" archimateElement="AC9">
+        <bounds x="451" y="468" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-AC10" targetConnections="id-conn-technology-deployment-R74" archimateElement="AC10">
+        <bounds x="784" y="688" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-AC11" targetConnections="id-conn-technology-deployment-R75" archimateElement="AC11">
+        <bounds x="40" y="776" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-AC13" targetConnections="id-conn-technology-deployment-R76" archimateElement="AC13">
+        <bounds x="1092" y="648" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-AC14" targetConnections="id-conn-technology-deployment-R77 id-conn-technology-deployment-R80" archimateElement="AC14">
+        <bounds x="536" y="776" width="230" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-node-technology-deployment-TN8" targetConnections="id-conn-technology-deployment-R53 id-conn-technology-deployment-R54" archimateElement="TN8">
+        <bounds x="649" y="35" width="230" height="70"/>
+      </child>
+      <documentation>Dual-site infrastructure, platform services and application-to-technology mapping.</documentation>
+    </element>
+  </folder>
+  <purpose>High-level ArchiMate model of an energy dispatch control system for a critical infrastructure operator.</purpose>
+</archimate:model>

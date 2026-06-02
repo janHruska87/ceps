@@ -1,0 +1,443 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="id-drs-energy-dispatch-model" version="3.0" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.0/archimate3_Diagram.xsd">
+  <name xml:lang="cs">DRS High-Level Architecture</name>
+  <documentation xml:lang="cs">High-level ArchiMate model of an energy dispatch control system for a critical infrastructure operator.</documentation>
+  <elements>
+    <element identifier="BA1" xsi:type="BusinessActor">
+      <name xml:lang="cs">Provozovatel kriticke infrastruktury</name>
+      <documentation xml:lang="cs">Organizace odpovedna za bezpecny a spolehlivy provoz soustavy</documentation>
+    </element>
+    <element identifier="BR1" xsi:type="BusinessRole">
+      <name xml:lang="cs">Smenovy dispecer</name>
+      <documentation xml:lang="cs">Operativne ridi soustavu a potvrzuje zasahy</documentation>
+    </element>
+    <element identifier="BR3" xsi:type="BusinessRole">
+      <name xml:lang="cs">Koordinator mimoradnych stavu</name>
+      <documentation xml:lang="cs">Koordinuje krizove a obnovovaci scenare</documentation>
+    </element>
+    <element identifier="BR4" xsi:type="BusinessRole">
+      <name xml:lang="cs">Terenni obsluha</name>
+      <documentation xml:lang="cs">Provadi fyzicke manipulace v technologii</documentation>
+    </element>
+    <element identifier="BS1" xsi:type="BusinessService">
+      <name xml:lang="cs">Rizeni soustavy v realnem case</name>
+      <documentation xml:lang="cs">Bezpecne sledovani a rizeni soustavy v beznem provozu</documentation>
+    </element>
+    <element identifier="BS2" xsi:type="BusinessService">
+      <name xml:lang="cs">Rizeni alarmu a mimoradnych stavu</name>
+      <documentation xml:lang="cs">Detekce eskalace a koordinace reakce</documentation>
+    </element>
+    <element identifier="BS3" xsi:type="BusinessService">
+      <name xml:lang="cs">Manipulace a obnova provozu</name>
+      <documentation xml:lang="cs">Podpora planovanych i krizovych zasahu do site</documentation>
+    </element>
+    <element identifier="BS4" xsi:type="BusinessService">
+      <name xml:lang="cs">Reporting a audit</name>
+      <documentation xml:lang="cs">Zpetna dohledatelnost provozu a souladu</documentation>
+    </element>
+    <element identifier="BF1" xsi:type="BusinessFunction">
+      <name xml:lang="cs">Monitorovani a vyhodnoceni stavu</name>
+      <documentation xml:lang="cs">Prubezne sledovani soustavy a provoznich odchylek</documentation>
+    </element>
+    <element identifier="BF2" xsi:type="BusinessFunction">
+      <name xml:lang="cs">Povelovani a automaticka regulace</name>
+      <documentation xml:lang="cs">Bezpecne vydani povelu a schvalene automaticke reakce</documentation>
+    </element>
+    <element identifier="BF3" xsi:type="BusinessFunction">
+      <name xml:lang="cs">Rizeni obnovy a manipulaci</name>
+      <documentation xml:lang="cs">Koordinace prepinani obnovy a terennich zasahu</documentation>
+    </element>
+    <element identifier="BF4" xsi:type="BusinessFunction">
+      <name xml:lang="cs">Provozni vyhodnoceni a audit</name>
+      <documentation xml:lang="cs">Provozni evidence a post-incident review</documentation>
+    </element>
+    <element identifier="AC1" xsi:type="ApplicationComponent">
+      <name xml:lang="cs">Dispecerske HMI</name>
+      <documentation xml:lang="cs">Operaterske rozhrani pro sledovani stavu a zasahy</documentation>
+    </element>
+    <element identifier="AC3" xsi:type="ApplicationComponent">
+      <name xml:lang="cs">Real-time Processing Core</name>
+      <documentation xml:lang="cs">Sber a zpracovani provoznich dat a alarmoveho stavu</documentation>
+    </element>
+    <element identifier="AC5" xsi:type="ApplicationComponent">
+      <name xml:lang="cs">Command and Automation Service</name>
+      <documentation xml:lang="cs">Validace povelu a automaticke ridici reakce</documentation>
+    </element>
+    <element identifier="AC7" xsi:type="ApplicationComponent">
+      <name xml:lang="cs">Workflow and Analysis Support</name>
+      <documentation xml:lang="cs">Podpora analyz manipulaci obnovy a doporuceni operatorovi</documentation>
+    </element>
+    <element identifier="AC10" xsi:type="ApplicationComponent">
+      <name xml:lang="cs">Historian and Reporting</name>
+      <documentation xml:lang="cs">Historizace replay a provozni reporting</documentation>
+    </element>
+    <element identifier="AC11" xsi:type="ApplicationComponent">
+      <name xml:lang="cs">Configuration and Integration Hub</name>
+      <documentation xml:lang="cs">Sitovy model konfigurace a integrace na okoli</documentation>
+    </element>
+    <element identifier="AC14" xsi:type="ApplicationComponent">
+      <name xml:lang="cs">Security and Audit Services</name>
+      <documentation xml:lang="cs">Identity audit a bezpecnostni evidence</documentation>
+    </element>
+    <element identifier="AS1" xsi:type="ApplicationService">
+      <name xml:lang="cs">Real-time operating support</name>
+      <documentation xml:lang="cs">Podpora online rizeni a operatorniho rozhodovani</documentation>
+    </element>
+    <element identifier="AS2" xsi:type="ApplicationService">
+      <name xml:lang="cs">Emergency and restoration support</name>
+      <documentation xml:lang="cs">Podpora mimoradnych stavu manipulaci a obnovy</documentation>
+    </element>
+    <element identifier="AS3" xsi:type="ApplicationService">
+      <name xml:lang="cs">Reporting and assurance support</name>
+      <documentation xml:lang="cs">Podpora reportingu souladu a auditni dohledatelnosti</documentation>
+    </element>
+    <element identifier="DO1" xsi:type="DataObject">
+      <name xml:lang="cs">Provozni data a stav soustavy</name>
+      <documentation xml:lang="cs">Real-time telemetrie odvozeny stav a alarmove indikace</documentation>
+    </element>
+    <element identifier="DO2" xsi:type="DataObject">
+      <name xml:lang="cs">Sitovy model a konfigurace</name>
+      <documentation xml:lang="cs">Schvaleny model soustavy a konfiguracni baseline</documentation>
+    </element>
+    <element identifier="DO3" xsi:type="DataObject">
+      <name xml:lang="cs">Alarmy a ridici povely</name>
+      <documentation xml:lang="cs">Provozni udalosti ridici prikazy a workflow zaznamy</documentation>
+    </element>
+    <element identifier="DO4" xsi:type="DataObject">
+      <name xml:lang="cs">Historicka a reportovaci data</name>
+      <documentation xml:lang="cs">Historicke casove rady replay a reportovaci vystupy</documentation>
+    </element>
+    <element identifier="DO5" xsi:type="DataObject">
+      <name xml:lang="cs">Auditni stopa</name>
+      <documentation xml:lang="cs">Nemodifikovatelna bezpecnostni a provozni evidence</documentation>
+    </element>
+    <element identifier="TN1" xsi:type="Node">
+      <name xml:lang="cs">PROD DC-A</name>
+      <documentation xml:lang="cs">Aktivni ridici lokalita</documentation>
+    </element>
+    <element identifier="TN2" xsi:type="Node">
+      <name xml:lang="cs">PROD DC-B or DR</name>
+      <documentation xml:lang="cs">Hot-standby a disaster recovery lokalita</documentation>
+    </element>
+    <element identifier="TN3" xsi:type="Node">
+      <name xml:lang="cs">TEST or UAT</name>
+      <documentation xml:lang="cs">Oddelene prostredi pro test a akceptaci</documentation>
+    </element>
+    <element identifier="TN6" xsi:type="Node">
+      <name xml:lang="cs">Real-time Platform</name>
+      <documentation xml:lang="cs">Runtime vrstva pro kriticke aplikace DRS</documentation>
+    </element>
+    <element identifier="TN7" xsi:type="Node">
+      <name xml:lang="cs">Security and Integration Zone</name>
+      <documentation xml:lang="cs">Oddelena zona pro integrace identitu a bezpecnostni kontroly</documentation>
+    </element>
+    <element identifier="TN8" xsi:type="Node">
+      <name xml:lang="cs">Data Platform and Storage</name>
+      <documentation xml:lang="cs">Platforma pro historian reporting a odolne uloziste</documentation>
+    </element>
+    <element identifier="TS1" xsi:type="TechnologyService">
+      <name xml:lang="cs">HA Runtime and OT Connectivity</name>
+      <documentation xml:lang="cs">Redundantni beh aplikaci a bezpecna komunikace do OT</documentation>
+    </element>
+    <element identifier="TS3" xsi:type="TechnologyService">
+      <name xml:lang="cs">Resilient Storage and Backup</name>
+      <documentation xml:lang="cs">Odolne uloziste replikace a zaloha</documentation>
+    </element>
+    <element identifier="TS4" xsi:type="TechnologyService">
+      <name xml:lang="cs">Identity Monitoring and Time Sync</name>
+      <documentation xml:lang="cs">Identity monitoring audit a synchronizace casu</documentation>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="R1" source="BA1" target="BR1" xsi:type="Assignment">
+      <documentation xml:lang="cs">Organizace vykonava roli smenoveho dispecera</documentation>
+    </relationship>
+    <relationship identifier="R2" source="BA1" target="BR3" xsi:type="Assignment">
+      <documentation xml:lang="cs">Organizace vykonava roli koordinatora mimoradnych stavu</documentation>
+    </relationship>
+    <relationship identifier="R3" source="BA1" target="BR4" xsi:type="Assignment">
+      <documentation xml:lang="cs">Organizace vykonava roli terenni obsluhy</documentation>
+    </relationship>
+    <relationship identifier="R4" source="BF1" target="BS1" xsi:type="Realization">
+      <documentation xml:lang="cs">Monitorovani a vyhodnoceni realizuje rizeni soustavy</documentation>
+    </relationship>
+    <relationship identifier="R5" source="BF2" target="BS1" xsi:type="Realization">
+      <documentation xml:lang="cs">Povelovani a regulace realizuje rizeni soustavy</documentation>
+    </relationship>
+    <relationship identifier="R6" source="BF3" target="BS2" xsi:type="Realization">
+      <documentation xml:lang="cs">Rizeni obnovy realizuje krizovou sluzbu</documentation>
+    </relationship>
+    <relationship identifier="R7" source="BF3" target="BS3" xsi:type="Realization">
+      <documentation xml:lang="cs">Rizeni obnovy realizuje manipulace a obnovu</documentation>
+    </relationship>
+    <relationship identifier="R8" source="BF4" target="BS4" xsi:type="Realization">
+      <documentation xml:lang="cs">Provozni vyhodnoceni realizuje reporting a audit</documentation>
+    </relationship>
+    <relationship identifier="R9" source="BS1" target="BR1" xsi:type="Serving">
+      <documentation xml:lang="cs">Rizeni soustavy slouzi smenovemu dispecerovi</documentation>
+    </relationship>
+    <relationship identifier="R10" source="BS2" target="BR3" xsi:type="Serving">
+      <documentation xml:lang="cs">Rizeni alarmu slouzi koordinatorovi mimoradnych stavu</documentation>
+    </relationship>
+    <relationship identifier="R11" source="BS3" target="BR1" xsi:type="Serving">
+      <documentation xml:lang="cs">Manipulace a obnova slouzi smenovemu dispecerovi</documentation>
+    </relationship>
+    <relationship identifier="R12" source="BS3" target="BR4" xsi:type="Serving">
+      <documentation xml:lang="cs">Manipulace a obnova slouzi terenni obsluze</documentation>
+    </relationship>
+    <relationship identifier="R13" source="BS4" target="BA1" xsi:type="Serving">
+      <documentation xml:lang="cs">Reporting a audit slouzi provozovateli kriticke infrastruktury</documentation>
+    </relationship>
+    <relationship identifier="R14" source="AC1" target="AS1" xsi:type="Realization">
+      <documentation xml:lang="cs">HMI realizuje real-time operatorni podporu</documentation>
+    </relationship>
+    <relationship identifier="R15" source="AC3" target="AS1" xsi:type="Realization">
+      <documentation xml:lang="cs">Real-time core realizuje online provozni podporu</documentation>
+    </relationship>
+    <relationship identifier="R16" source="AC5" target="AS1" xsi:type="Realization">
+      <documentation xml:lang="cs">Command and automation realizuje ridici podporu</documentation>
+    </relationship>
+    <relationship identifier="R17" source="AC5" target="AS2" xsi:type="Realization">
+      <documentation xml:lang="cs">Command and automation podporuje zasahy pri udalostech</documentation>
+    </relationship>
+    <relationship identifier="R18" source="AC7" target="AS2" xsi:type="Realization">
+      <documentation xml:lang="cs">Workflow and analysis realizuje podporu obnovy a manipulaci</documentation>
+    </relationship>
+    <relationship identifier="R19" source="AC10" target="AS3" xsi:type="Realization">
+      <documentation xml:lang="cs">Historian and reporting realizuje reporting a assurance</documentation>
+    </relationship>
+    <relationship identifier="R20" source="AC11" target="AS3" xsi:type="Realization">
+      <documentation xml:lang="cs">Configuration and integration podporuje reporting a okolni rozhrani</documentation>
+    </relationship>
+    <relationship identifier="R21" source="AC14" target="AS3" xsi:type="Realization">
+      <documentation xml:lang="cs">Security and audit realizuje assurance a dohledatelnost</documentation>
+    </relationship>
+    <relationship identifier="R22" source="AS1" target="BS1" xsi:type="Serving">
+      <documentation xml:lang="cs">Real-time operating support podporuje rizeni soustavy</documentation>
+    </relationship>
+    <relationship identifier="R23" source="AS2" target="BS2" xsi:type="Serving">
+      <documentation xml:lang="cs">Emergency support podporuje krizove rizeni</documentation>
+    </relationship>
+    <relationship identifier="R24" source="AS2" target="BS3" xsi:type="Serving">
+      <documentation xml:lang="cs">Emergency support podporuje manipulace a obnovu</documentation>
+    </relationship>
+    <relationship identifier="R25" source="AS3" target="BS4" xsi:type="Serving">
+      <documentation xml:lang="cs">Reporting and assurance podporuje audit</documentation>
+    </relationship>
+    <relationship identifier="R26" source="AC3" target="DO1" xsi:type="Access" accessType="ReadWrite">
+      <documentation xml:lang="cs">Real-time core spravuje provozni data a stav soustavy</documentation>
+    </relationship>
+    <relationship identifier="R27" source="AC11" target="DO2" xsi:type="Access" accessType="ReadWrite">
+      <documentation xml:lang="cs">Configuration hub spravuje sitovy model a konfiguraci</documentation>
+    </relationship>
+    <relationship identifier="R28" source="AC5" target="DO3" xsi:type="Access" accessType="ReadWrite">
+      <documentation xml:lang="cs">Command service spravuje alarmy a ridici povely</documentation>
+    </relationship>
+    <relationship identifier="R29" source="AC7" target="DO3" xsi:type="Access" accessType="Read">
+      <documentation xml:lang="cs">Workflow support cte alarmy a ridici povely</documentation>
+    </relationship>
+    <relationship identifier="R30" source="AC10" target="DO4" xsi:type="Access" accessType="Write">
+      <documentation xml:lang="cs">Historian uklada historicka a reportovaci data</documentation>
+    </relationship>
+    <relationship identifier="R31" source="AC14" target="DO5" xsi:type="Access" accessType="Write">
+      <documentation xml:lang="cs">Security and audit zapisuje auditni stopu</documentation>
+    </relationship>
+    <relationship identifier="R32" source="AC1" target="DO1" xsi:type="Access" accessType="Read">
+      <documentation xml:lang="cs">HMI cte provozni data a stav soustavy</documentation>
+    </relationship>
+    <relationship identifier="R33" source="AC1" target="DO3" xsi:type="Access" accessType="Read">
+      <documentation xml:lang="cs">HMI cte alarmy a ridici povely</documentation>
+    </relationship>
+    <relationship identifier="R34" source="AC5" target="DO2" xsi:type="Access" accessType="Read">
+      <documentation xml:lang="cs">Command service cte sitovy model a konfiguraci</documentation>
+    </relationship>
+    <relationship identifier="R35" source="AC10" target="DO1" xsi:type="Access" accessType="Read">
+      <documentation xml:lang="cs">Historian cte provozni data a stav soustavy</documentation>
+    </relationship>
+    <relationship identifier="R36" source="AC10" target="DO3" xsi:type="Access" accessType="Read">
+      <documentation xml:lang="cs">Historian cte alarmy a ridici povely</documentation>
+    </relationship>
+    <relationship identifier="R37" source="TN1" target="TN6" xsi:type="Association">
+      <documentation xml:lang="cs">Primarni lokalita hostuje real-time platformu</documentation>
+    </relationship>
+    <relationship identifier="R38" source="TN1" target="TN7" xsi:type="Association">
+      <documentation xml:lang="cs">Primarni lokalita hostuje security and integration zone</documentation>
+    </relationship>
+    <relationship identifier="R39" source="TN1" target="TN8" xsi:type="Association">
+      <documentation xml:lang="cs">Primarni lokalita hostuje data platformu</documentation>
+    </relationship>
+    <relationship identifier="R40" source="TN2" target="TN6" xsi:type="Association">
+      <documentation xml:lang="cs">Zalozni lokalita hostuje real-time platformu</documentation>
+    </relationship>
+    <relationship identifier="R41" source="TN2" target="TN7" xsi:type="Association">
+      <documentation xml:lang="cs">Zalozni lokalita hostuje security and integration zone</documentation>
+    </relationship>
+    <relationship identifier="R42" source="TN2" target="TN8" xsi:type="Association">
+      <documentation xml:lang="cs">Zalozni lokalita hostuje data platformu</documentation>
+    </relationship>
+    <relationship identifier="R43" source="TN6" target="TS1" xsi:type="Realization">
+      <documentation xml:lang="cs">Real-time platform realizuje HA runtime and OT connectivity</documentation>
+    </relationship>
+    <relationship identifier="R44" source="TN7" target="TS4" xsi:type="Realization">
+      <documentation xml:lang="cs">Security and integration zone realizuje identity monitoring and time sync</documentation>
+    </relationship>
+    <relationship identifier="R45" source="TN8" target="TS3" xsi:type="Realization">
+      <documentation xml:lang="cs">Data platform realizuje resilient storage and backup</documentation>
+    </relationship>
+    <relationship identifier="R46" source="TS1" target="AC1" xsi:type="Serving">
+      <documentation xml:lang="cs">HA runtime obsluhuje HMI</documentation>
+    </relationship>
+    <relationship identifier="R47" source="TS1" target="AC3" xsi:type="Serving">
+      <documentation xml:lang="cs">HA runtime obsluhuje real-time core</documentation>
+    </relationship>
+    <relationship identifier="R48" source="TS1" target="AC5" xsi:type="Serving">
+      <documentation xml:lang="cs">HA runtime obsluhuje command and automation</documentation>
+    </relationship>
+    <relationship identifier="R49" source="TS1" target="AC7" xsi:type="Serving">
+      <documentation xml:lang="cs">HA runtime obsluhuje workflow and analysis</documentation>
+    </relationship>
+    <relationship identifier="R50" source="TS3" target="AC10" xsi:type="Serving">
+      <documentation xml:lang="cs">Resilient storage obsluhuje historian and reporting</documentation>
+    </relationship>
+    <relationship identifier="R51" source="TS3" target="AC11" xsi:type="Serving">
+      <documentation xml:lang="cs">Resilient storage obsluhuje configuration and integration</documentation>
+    </relationship>
+    <relationship identifier="R52" source="TS4" target="AC11" xsi:type="Serving">
+      <documentation xml:lang="cs">Identity monitoring and time sync obsluhuje configuration and integration</documentation>
+    </relationship>
+    <relationship identifier="R53" source="TS4" target="AC14" xsi:type="Serving">
+      <documentation xml:lang="cs">Identity monitoring and time sync obsluhuje security and audit</documentation>
+    </relationship>
+    <relationship identifier="R54" source="TS4" target="AC5" xsi:type="Serving">
+      <documentation xml:lang="cs">Identity monitoring and time sync obsluhuje command and automation</documentation>
+    </relationship>
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="id-view-business-context" xsi:type="Diagram">
+        <name xml:lang="cs">Business Context View</name>
+        <documentation xml:lang="cs">Simplified business roles, services and functions of the DRS operating model.</documentation>
+        <node identifier="id-node-business-context-BA1" elementRef="BA1" xsi:type="Element" x="70" y="40" w="260" h="70" />
+        <node identifier="id-node-business-context-BR1" elementRef="BR1" xsi:type="Element" x="355" y="40" w="260" h="70" />
+        <node identifier="id-node-business-context-BR3" elementRef="BR3" xsi:type="Element" x="70" y="135" w="260" h="70" />
+        <node identifier="id-node-business-context-BR4" elementRef="BR4" xsi:type="Element" x="355" y="135" w="260" h="70" />
+        <node identifier="id-node-business-context-BS1" elementRef="BS1" xsi:type="Element" x="70" y="220" w="260" h="70" />
+        <node identifier="id-node-business-context-BS2" elementRef="BS2" xsi:type="Element" x="355" y="220" w="260" h="70" />
+        <node identifier="id-node-business-context-BS3" elementRef="BS3" xsi:type="Element" x="70" y="310" w="260" h="70" />
+        <node identifier="id-node-business-context-BS4" elementRef="BS4" xsi:type="Element" x="355" y="310" w="260" h="70" />
+        <node identifier="id-node-business-context-BF1" elementRef="BF1" xsi:type="Element" x="70" y="400" w="260" h="70" />
+        <node identifier="id-node-business-context-BF2" elementRef="BF2" xsi:type="Element" x="355" y="400" w="260" h="70" />
+        <node identifier="id-node-business-context-BF3" elementRef="BF3" xsi:type="Element" x="70" y="490" w="260" h="70" />
+        <node identifier="id-node-business-context-BF4" elementRef="BF4" xsi:type="Element" x="355" y="490" w="260" h="70" />
+        <connection identifier="id-conn-business-context-R1" relationshipRef="R1" xsi:type="Relationship" source="id-node-business-context-BA1" target="id-node-business-context-BR1" />
+        <connection identifier="id-conn-business-context-R2" relationshipRef="R2" xsi:type="Relationship" source="id-node-business-context-BA1" target="id-node-business-context-BR3" />
+        <connection identifier="id-conn-business-context-R3" relationshipRef="R3" xsi:type="Relationship" source="id-node-business-context-BA1" target="id-node-business-context-BR4" />
+        <connection identifier="id-conn-business-context-R4" relationshipRef="R4" xsi:type="Relationship" source="id-node-business-context-BF1" target="id-node-business-context-BS1" />
+        <connection identifier="id-conn-business-context-R5" relationshipRef="R5" xsi:type="Relationship" source="id-node-business-context-BF2" target="id-node-business-context-BS1" />
+        <connection identifier="id-conn-business-context-R6" relationshipRef="R6" xsi:type="Relationship" source="id-node-business-context-BF3" target="id-node-business-context-BS2" />
+        <connection identifier="id-conn-business-context-R7" relationshipRef="R7" xsi:type="Relationship" source="id-node-business-context-BF3" target="id-node-business-context-BS3" />
+        <connection identifier="id-conn-business-context-R8" relationshipRef="R8" xsi:type="Relationship" source="id-node-business-context-BF4" target="id-node-business-context-BS4" />
+        <connection identifier="id-conn-business-context-R9" relationshipRef="R9" xsi:type="Relationship" source="id-node-business-context-BS1" target="id-node-business-context-BR1" />
+        <connection identifier="id-conn-business-context-R10" relationshipRef="R10" xsi:type="Relationship" source="id-node-business-context-BS2" target="id-node-business-context-BR3" />
+        <connection identifier="id-conn-business-context-R11" relationshipRef="R11" xsi:type="Relationship" source="id-node-business-context-BS3" target="id-node-business-context-BR1" />
+        <connection identifier="id-conn-business-context-R12" relationshipRef="R12" xsi:type="Relationship" source="id-node-business-context-BS3" target="id-node-business-context-BR4" />
+        <connection identifier="id-conn-business-context-R13" relationshipRef="R13" xsi:type="Relationship" source="id-node-business-context-BS4" target="id-node-business-context-BA1" />
+      </view>
+      <view identifier="id-view-application-cooperation" xsi:type="Diagram">
+        <name xml:lang="cs">Application Cooperation View</name>
+        <documentation xml:lang="cs">Simplified business-to-application traceability in the DRS core.</documentation>
+        <node identifier="id-node-application-cooperation-BS1" elementRef="BS1" xsi:type="Element" x="50" y="30" w="240" h="70" />
+        <node identifier="id-node-application-cooperation-BS2" elementRef="BS2" xsi:type="Element" x="315" y="30" w="240" h="70" />
+        <node identifier="id-node-application-cooperation-BS3" elementRef="BS3" xsi:type="Element" x="50" y="118" w="240" h="70" />
+        <node identifier="id-node-application-cooperation-BS4" elementRef="BS4" xsi:type="Element" x="315" y="118" w="240" h="70" />
+        <node identifier="id-node-application-cooperation-AS1" elementRef="AS1" xsi:type="Element" x="60" y="210" w="250" h="70" />
+        <node identifier="id-node-application-cooperation-AS2" elementRef="AS2" xsi:type="Element" x="335" y="210" w="250" h="70" />
+        <node identifier="id-node-application-cooperation-AS3" elementRef="AS3" xsi:type="Element" x="610" y="210" w="250" h="70" />
+        <node identifier="id-node-application-cooperation-AC1" elementRef="AC1" xsi:type="Element" x="40" y="370" w="230" h="70" />
+        <node identifier="id-node-application-cooperation-AC3" elementRef="AC3" xsi:type="Element" x="290" y="370" w="230" h="70" />
+        <node identifier="id-node-application-cooperation-AC5" elementRef="AC5" xsi:type="Element" x="540" y="370" w="230" h="70" />
+        <node identifier="id-node-application-cooperation-AC7" elementRef="AC7" xsi:type="Element" x="40" y="462" w="230" h="70" />
+        <node identifier="id-node-application-cooperation-AC10" elementRef="AC10" xsi:type="Element" x="290" y="462" w="230" h="70" />
+        <node identifier="id-node-application-cooperation-AC11" elementRef="AC11" xsi:type="Element" x="540" y="462" w="230" h="70" />
+        <node identifier="id-node-application-cooperation-AC14" elementRef="AC14" xsi:type="Element" x="40" y="554" w="230" h="70" />
+        <connection identifier="id-conn-application-cooperation-R14" relationshipRef="R14" xsi:type="Relationship" source="id-node-application-cooperation-AC1" target="id-node-application-cooperation-AS1" />
+        <connection identifier="id-conn-application-cooperation-R15" relationshipRef="R15" xsi:type="Relationship" source="id-node-application-cooperation-AC3" target="id-node-application-cooperation-AS1" />
+        <connection identifier="id-conn-application-cooperation-R16" relationshipRef="R16" xsi:type="Relationship" source="id-node-application-cooperation-AC5" target="id-node-application-cooperation-AS1" />
+        <connection identifier="id-conn-application-cooperation-R17" relationshipRef="R17" xsi:type="Relationship" source="id-node-application-cooperation-AC5" target="id-node-application-cooperation-AS2" />
+        <connection identifier="id-conn-application-cooperation-R18" relationshipRef="R18" xsi:type="Relationship" source="id-node-application-cooperation-AC7" target="id-node-application-cooperation-AS2" />
+        <connection identifier="id-conn-application-cooperation-R19" relationshipRef="R19" xsi:type="Relationship" source="id-node-application-cooperation-AC10" target="id-node-application-cooperation-AS3" />
+        <connection identifier="id-conn-application-cooperation-R20" relationshipRef="R20" xsi:type="Relationship" source="id-node-application-cooperation-AC11" target="id-node-application-cooperation-AS3" />
+        <connection identifier="id-conn-application-cooperation-R21" relationshipRef="R21" xsi:type="Relationship" source="id-node-application-cooperation-AC14" target="id-node-application-cooperation-AS3" />
+        <connection identifier="id-conn-application-cooperation-R22" relationshipRef="R22" xsi:type="Relationship" source="id-node-application-cooperation-AS1" target="id-node-application-cooperation-BS1" />
+        <connection identifier="id-conn-application-cooperation-R23" relationshipRef="R23" xsi:type="Relationship" source="id-node-application-cooperation-AS2" target="id-node-application-cooperation-BS2" />
+        <connection identifier="id-conn-application-cooperation-R24" relationshipRef="R24" xsi:type="Relationship" source="id-node-application-cooperation-AS2" target="id-node-application-cooperation-BS3" />
+        <connection identifier="id-conn-application-cooperation-R25" relationshipRef="R25" xsi:type="Relationship" source="id-node-application-cooperation-AS3" target="id-node-application-cooperation-BS4" />
+      </view>
+      <view identifier="id-view-data-and-information" xsi:type="Diagram">
+        <name xml:lang="cs">Data and Information View</name>
+        <documentation xml:lang="cs">Simplified application access to operational, historical and configuration data objects.</documentation>
+        <node identifier="id-node-data-and-information-AC1" elementRef="AC1" xsi:type="Element" x="50" y="40" w="250" h="70" />
+        <node identifier="id-node-data-and-information-AC3" elementRef="AC3" xsi:type="Element" x="324" y="40" w="250" h="70" />
+        <node identifier="id-node-data-and-information-AC5" elementRef="AC5" xsi:type="Element" x="50" y="128" w="250" h="70" />
+        <node identifier="id-node-data-and-information-AC7" elementRef="AC7" xsi:type="Element" x="324" y="128" w="250" h="70" />
+        <node identifier="id-node-data-and-information-AC10" elementRef="AC10" xsi:type="Element" x="50" y="216" w="250" h="70" />
+        <node identifier="id-node-data-and-information-AC11" elementRef="AC11" xsi:type="Element" x="324" y="216" w="250" h="70" />
+        <node identifier="id-node-data-and-information-AC14" elementRef="AC14" xsi:type="Element" x="50" y="304" w="250" h="70" />
+        <node identifier="id-node-data-and-information-DO1" elementRef="DO1" xsi:type="Element" x="720" y="40" w="260" h="70" />
+        <node identifier="id-node-data-and-information-DO2" elementRef="DO2" xsi:type="Element" x="720" y="128" w="260" h="70" />
+        <node identifier="id-node-data-and-information-DO3" elementRef="DO3" xsi:type="Element" x="720" y="216" w="260" h="70" />
+        <node identifier="id-node-data-and-information-DO4" elementRef="DO4" xsi:type="Element" x="720" y="304" w="260" h="70" />
+        <node identifier="id-node-data-and-information-DO5" elementRef="DO5" xsi:type="Element" x="720" y="392" w="260" h="70" />
+        <connection identifier="id-conn-data-and-information-R26" relationshipRef="R26" xsi:type="Relationship" source="id-node-data-and-information-AC3" target="id-node-data-and-information-DO1" />
+        <connection identifier="id-conn-data-and-information-R27" relationshipRef="R27" xsi:type="Relationship" source="id-node-data-and-information-AC11" target="id-node-data-and-information-DO2" />
+        <connection identifier="id-conn-data-and-information-R28" relationshipRef="R28" xsi:type="Relationship" source="id-node-data-and-information-AC5" target="id-node-data-and-information-DO3" />
+        <connection identifier="id-conn-data-and-information-R29" relationshipRef="R29" xsi:type="Relationship" source="id-node-data-and-information-AC7" target="id-node-data-and-information-DO3" />
+        <connection identifier="id-conn-data-and-information-R30" relationshipRef="R30" xsi:type="Relationship" source="id-node-data-and-information-AC10" target="id-node-data-and-information-DO4" />
+        <connection identifier="id-conn-data-and-information-R31" relationshipRef="R31" xsi:type="Relationship" source="id-node-data-and-information-AC14" target="id-node-data-and-information-DO5" />
+        <connection identifier="id-conn-data-and-information-R32" relationshipRef="R32" xsi:type="Relationship" source="id-node-data-and-information-AC1" target="id-node-data-and-information-DO1" />
+        <connection identifier="id-conn-data-and-information-R33" relationshipRef="R33" xsi:type="Relationship" source="id-node-data-and-information-AC1" target="id-node-data-and-information-DO3" />
+        <connection identifier="id-conn-data-and-information-R34" relationshipRef="R34" xsi:type="Relationship" source="id-node-data-and-information-AC5" target="id-node-data-and-information-DO2" />
+        <connection identifier="id-conn-data-and-information-R35" relationshipRef="R35" xsi:type="Relationship" source="id-node-data-and-information-AC10" target="id-node-data-and-information-DO1" />
+        <connection identifier="id-conn-data-and-information-R36" relationshipRef="R36" xsi:type="Relationship" source="id-node-data-and-information-AC10" target="id-node-data-and-information-DO3" />
+      </view>
+      <view identifier="id-view-technology-deployment" xsi:type="Diagram">
+        <name xml:lang="cs">Technology and Deployment View</name>
+        <documentation xml:lang="cs">Simplified dual-site infrastructure, platform services and application-to-technology mapping.</documentation>
+        <node identifier="id-node-technology-deployment-TN1" elementRef="TN1" xsi:type="Element" x="40" y="30" w="300" h="80" />
+        <node identifier="id-node-technology-deployment-TN2" elementRef="TN2" xsi:type="Element" x="375" y="30" w="300" h="80" />
+        <node identifier="id-node-technology-deployment-TN3" elementRef="TN3" xsi:type="Element" x="710" y="30" w="300" h="80" />
+        <node identifier="id-node-technology-deployment-TN6" elementRef="TN6" xsi:type="Element" x="80" y="170" w="280" h="70" />
+        <node identifier="id-node-technology-deployment-TN7" elementRef="TN7" xsi:type="Element" x="390" y="170" w="280" h="70" />
+        <node identifier="id-node-technology-deployment-TN8" elementRef="TN8" xsi:type="Element" x="700" y="170" w="280" h="70" />
+        <node identifier="id-node-technology-deployment-TS1" elementRef="TS1" xsi:type="Element" x="120" y="310" w="250" h="70" />
+        <node identifier="id-node-technology-deployment-TS3" elementRef="TS3" xsi:type="Element" x="400" y="310" w="250" h="70" />
+        <node identifier="id-node-technology-deployment-TS4" elementRef="TS4" xsi:type="Element" x="680" y="310" w="250" h="70" />
+        <node identifier="id-node-technology-deployment-AC1" elementRef="AC1" xsi:type="Element" x="40" y="470" w="220" h="70" />
+        <node identifier="id-node-technology-deployment-AC3" elementRef="AC3" xsi:type="Element" x="278" y="470" w="220" h="70" />
+        <node identifier="id-node-technology-deployment-AC5" elementRef="AC5" xsi:type="Element" x="516" y="470" w="220" h="70" />
+        <node identifier="id-node-technology-deployment-AC7" elementRef="AC7" xsi:type="Element" x="40" y="558" w="220" h="70" />
+        <node identifier="id-node-technology-deployment-AC10" elementRef="AC10" xsi:type="Element" x="278" y="558" w="220" h="70" />
+        <node identifier="id-node-technology-deployment-AC11" elementRef="AC11" xsi:type="Element" x="516" y="558" w="220" h="70" />
+        <node identifier="id-node-technology-deployment-AC14" elementRef="AC14" xsi:type="Element" x="40" y="646" w="220" h="70" />
+        <connection identifier="id-conn-technology-deployment-R37" relationshipRef="R37" xsi:type="Relationship" source="id-node-technology-deployment-TN1" target="id-node-technology-deployment-TN6" />
+        <connection identifier="id-conn-technology-deployment-R38" relationshipRef="R38" xsi:type="Relationship" source="id-node-technology-deployment-TN1" target="id-node-technology-deployment-TN7" />
+        <connection identifier="id-conn-technology-deployment-R39" relationshipRef="R39" xsi:type="Relationship" source="id-node-technology-deployment-TN1" target="id-node-technology-deployment-TN8" />
+        <connection identifier="id-conn-technology-deployment-R40" relationshipRef="R40" xsi:type="Relationship" source="id-node-technology-deployment-TN2" target="id-node-technology-deployment-TN6" />
+        <connection identifier="id-conn-technology-deployment-R41" relationshipRef="R41" xsi:type="Relationship" source="id-node-technology-deployment-TN2" target="id-node-technology-deployment-TN7" />
+        <connection identifier="id-conn-technology-deployment-R42" relationshipRef="R42" xsi:type="Relationship" source="id-node-technology-deployment-TN2" target="id-node-technology-deployment-TN8" />
+        <connection identifier="id-conn-technology-deployment-R43" relationshipRef="R43" xsi:type="Relationship" source="id-node-technology-deployment-TN6" target="id-node-technology-deployment-TS1" />
+        <connection identifier="id-conn-technology-deployment-R44" relationshipRef="R44" xsi:type="Relationship" source="id-node-technology-deployment-TN7" target="id-node-technology-deployment-TS4" />
+        <connection identifier="id-conn-technology-deployment-R45" relationshipRef="R45" xsi:type="Relationship" source="id-node-technology-deployment-TN8" target="id-node-technology-deployment-TS3" />
+        <connection identifier="id-conn-technology-deployment-R46" relationshipRef="R46" xsi:type="Relationship" source="id-node-technology-deployment-TS1" target="id-node-technology-deployment-AC1" />
+        <connection identifier="id-conn-technology-deployment-R47" relationshipRef="R47" xsi:type="Relationship" source="id-node-technology-deployment-TS1" target="id-node-technology-deployment-AC3" />
+        <connection identifier="id-conn-technology-deployment-R48" relationshipRef="R48" xsi:type="Relationship" source="id-node-technology-deployment-TS1" target="id-node-technology-deployment-AC5" />
+        <connection identifier="id-conn-technology-deployment-R49" relationshipRef="R49" xsi:type="Relationship" source="id-node-technology-deployment-TS1" target="id-node-technology-deployment-AC7" />
+        <connection identifier="id-conn-technology-deployment-R50" relationshipRef="R50" xsi:type="Relationship" source="id-node-technology-deployment-TS3" target="id-node-technology-deployment-AC10" />
+        <connection identifier="id-conn-technology-deployment-R51" relationshipRef="R51" xsi:type="Relationship" source="id-node-technology-deployment-TS3" target="id-node-technology-deployment-AC11" />
+        <connection identifier="id-conn-technology-deployment-R52" relationshipRef="R52" xsi:type="Relationship" source="id-node-technology-deployment-TS4" target="id-node-technology-deployment-AC11" />
+        <connection identifier="id-conn-technology-deployment-R53" relationshipRef="R53" xsi:type="Relationship" source="id-node-technology-deployment-TS4" target="id-node-technology-deployment-AC14" />
+        <connection identifier="id-conn-technology-deployment-R54" relationshipRef="R54" xsi:type="Relationship" source="id-node-technology-deployment-TS4" target="id-node-technology-deployment-AC5" />
+      </view>
+    </diagrams>
+  </views>
+</model>
